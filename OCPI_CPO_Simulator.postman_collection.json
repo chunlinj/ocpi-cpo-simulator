@@ -1,0 +1,491 @@
+{
+  "info": {
+    "name": "OCPI CPO Simulator API",
+    "description": "OCPI 2.2.1 CPO Simulator API - 充电桩运营商模拟器接口集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "base_url", "value": "http://localhost:8080"},
+    {"key": "token", "value": "test-token-123"},
+    {"key": "token_a", "value": ""},
+    {"key": "location_id", "value": ""},
+    {"key": "evse_uid", "value": ""},
+    {"key": "tariff_id", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "0. Admin (管理接口)",
+      "item": [
+        {
+          "name": "0.1 Token Management",
+          "item": [
+            {
+              "name": "Generate Online Token",
+              "request": {
+                "method": "POST",
+                "header": [{"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"description\": \"Token for Test eMSP\",\n  \"expiryDays\": 30\n}"},
+                "url": {"raw": "{{base_url}}/admin/tokens", "host": ["{{base_url}}"], "path": ["admin", "tokens"]},
+                "description": "生成一个新的在线Token（token_a），用于eMSP注册"
+              }
+            },
+            {
+              "name": "List Online Tokens",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {"raw": "{{base_url}}/admin/tokens", "host": ["{{base_url}}"], "path": ["admin", "tokens"]},
+                "description": "列出所有在线Token"
+              }
+            },
+            {
+              "name": "Delete Online Token",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {"raw": "{{base_url}}/admin/tokens/:id", "host": ["{{base_url}}"], "path": ["admin", "tokens", ":id"], "variable": [{"key": "id", "value": ""}]},
+                "description": "删除指定的在线Token"
+              }
+            }
+          ]
+        },
+
+        {
+          "name": "0.2 Location Management",
+          "item": [
+            {
+              "name": "Create Location",
+              "request": {
+                "method": "POST",
+                "header": [{"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"id\": \"LOC-TEST-001\",\n  \"country_code\": \"CN\",\n  \"party_id\": \"CPO\",\n  \"publish\": true,\n  \"name\": \"测试充电站\",\n  \"address\": \"测试街道123号\",\n  \"city\": \"上海\",\n  \"postal_code\": \"200000\",\n  \"country\": \"CHN\",\n  \"latitude\": \"31.2304\",\n  \"longitude\": \"121.4737\",\n  \"time_zone\": \"Asia/Shanghai\"\n}"},
+                "url": {"raw": "{{base_url}}/admin/locations", "host": ["{{base_url}}"], "path": ["admin", "locations"]},
+                "description": "创建新的充电站位置"
+              }
+            },
+            {
+              "name": "List Locations",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {"raw": "{{base_url}}/admin/locations", "host": ["{{base_url}}"], "path": ["admin", "locations"]},
+                "description": "列出所有充电站位置"
+              }
+            },
+            {
+              "name": "Get Location by ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {"raw": "{{base_url}}/admin/locations/{{location_id}}", "host": ["{{base_url}}"], "path": ["admin", "locations", "{{location_id}}"]},
+                "description": "获取指定充电站位置详情"
+              }
+            },
+            {
+              "name": "Delete Location",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {"raw": "{{base_url}}/admin/locations/{{location_id}}", "host": ["{{base_url}}"], "path": ["admin", "locations", "{{location_id}}"]},
+                "description": "删除指定充电站位置"
+              }
+            }
+          ]
+        },
+        {
+          "name": "0.3 EVSE Management",
+          "item": [
+            {
+              "name": "Create EVSE",
+              "request": {
+                "method": "POST",
+                "header": [{"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"uid\": \"EVSE-TEST-001\",\n  \"evse_id\": \"CN*CPO*ETEST001\",\n  \"status\": \"AVAILABLE\"\n}"},
+                "url": {"raw": "{{base_url}}/admin/locations/{{location_id}}/evses", "host": ["{{base_url}}"], "path": ["admin", "locations", "{{location_id}}", "evses"]},
+                "description": "在指定位置创建新的EVSE"
+              }
+            },
+            {
+              "name": "List EVSEs in Location",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {"raw": "{{base_url}}/admin/locations/{{location_id}}/evses", "host": ["{{base_url}}"], "path": ["admin", "locations", "{{location_id}}", "evses"]},
+                "description": "列出指定位置的所有EVSE"
+              }
+            },
+            {
+              "name": "Update EVSE Status",
+              "request": {
+                "method": "PUT",
+                "header": [{"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"status\": \"CHARGING\"\n}"},
+                "url": {"raw": "{{base_url}}/admin/evses/{{evse_uid}}/status", "host": ["{{base_url}}"], "path": ["admin", "evses", "{{evse_uid}}", "status"]},
+                "description": "更新EVSE状态 (AVAILABLE, CHARGING, RESERVED, OUTOFORDER, BLOCKED)"
+              }
+            },
+            {
+              "name": "Delete EVSE",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {"raw": "{{base_url}}/admin/evses/{{evse_uid}}", "host": ["{{base_url}}"], "path": ["admin", "evses", "{{evse_uid}}"]},
+                "description": "删除指定EVSE"
+              }
+            }
+          ]
+        },
+
+        {
+          "name": "0.4 Connector Management",
+          "item": [
+            {
+              "name": "Create Connector",
+              "request": {
+                "method": "POST",
+                "header": [{"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"id\": \"1\",\n  \"standard\": \"IEC_62196_T2\",\n  \"format\": \"SOCKET\",\n  \"power_type\": \"AC_3_PHASE\",\n  \"max_voltage\": 400,\n  \"max_amperage\": 32,\n  \"max_electric_power\": 22000,\n  \"tariff_ids\": [\"{{tariff_id}}\"]\n}"},
+                "url": {"raw": "{{base_url}}/admin/evses/{{evse_uid}}/connectors", "host": ["{{base_url}}"], "path": ["admin", "evses", "{{evse_uid}}", "connectors"]},
+                "description": "为指定EVSE创建新的连接器（tariff_ids 关联资费）"
+              }
+            },
+            {
+              "name": "List Connectors",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {"raw": "{{base_url}}/admin/evses/{{evse_uid}}/connectors", "host": ["{{base_url}}"], "path": ["admin", "evses", "{{evse_uid}}", "connectors"]},
+                "description": "列出指定EVSE的所有连接器"
+              }
+            },
+            {
+              "name": "Delete Connector",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {"raw": "{{base_url}}/admin/connectors/{{evse_uid}}/1", "host": ["{{base_url}}"], "path": ["admin", "connectors", "{{evse_uid}}", "1"]},
+                "description": "删除指定连接器"
+              }
+            }
+          ]
+        },
+        {
+          "name": "0.5 Tariff Management",
+          "item": [
+            {
+              "name": "Create Tariff (Simple)",
+              "request": {
+                "method": "POST",
+                "header": [{"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"id\": \"TARIFF-TEST-001\",\n  \"country_code\": \"CN\",\n  \"party_id\": \"CPO\",\n  \"currency\": \"CNY\",\n  \"price\": \"1.50\"\n}"},
+                "url": {"raw": "{{base_url}}/admin/tariffs", "host": ["{{base_url}}"], "path": ["admin", "tariffs"]},
+                "description": "创建简单资费（只有能量价格）"
+              }
+            },
+            {
+              "name": "Create Tariff (Complex)",
+              "request": {
+                "method": "POST",
+                "header": [{"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"id\": \"TARIFF-TEST-002\",\n  \"country_code\": \"CN\",\n  \"party_id\": \"CPO\",\n  \"currency\": \"CNY\",\n  \"elements\": [\n    {\n      \"price_components\": [\n        {\"type\": \"ENERGY\", \"price\": \"1.20\", \"step_size\": 1},\n        {\"type\": \"TIME\", \"price\": \"0.10\", \"step_size\": 60},\n        {\"type\": \"FLAT\", \"price\": \"2.00\", \"step_size\": 1}\n      ]\n    }\n  ]\n}"},
+                "url": {"raw": "{{base_url}}/admin/tariffs", "host": ["{{base_url}}"], "path": ["admin", "tariffs"]},
+                "description": "创建复杂资费（包含能量、时间、固定费用）"
+              }
+            },
+            {
+              "name": "List Tariffs",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {"raw": "{{base_url}}/admin/tariffs", "host": ["{{base_url}}"], "path": ["admin", "tariffs"]},
+                "description": "列出所有资费"
+              }
+            },
+            {
+              "name": "Get Tariff by ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {"raw": "{{base_url}}/admin/tariffs/{{tariff_id}}", "host": ["{{base_url}}"], "path": ["admin", "tariffs", "{{tariff_id}}"]},
+                "description": "获取指定资费详情"
+              }
+            },
+            {
+              "name": "Delete Tariff",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {"raw": "{{base_url}}/admin/tariffs/{{tariff_id}}", "host": ["{{base_url}}"], "path": ["admin", "tariffs", "{{tariff_id}}"]},
+                "description": "删除指定资费"
+              }
+            }
+          ]
+        },
+
+        {
+          "name": "0.6 Quick Setup",
+          "item": [
+            {
+              "name": "Setup Demo Data",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {"raw": "{{base_url}}/admin/setup/demo", "host": ["{{base_url}}"], "path": ["admin", "setup", "demo"]},
+                "description": "一键创建演示数据（包含Location、EVSE、Connector、Tariff）"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1. Versions",
+      "item": [
+        {
+          "name": "Get Versions (公开接口)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "{{base_url}}/ocpi/versions", "host": ["{{base_url}}"], "path": ["ocpi", "versions"]},
+            "description": "获取支持的OCPI版本列表（公开接口，无需认证）"
+          }
+        },
+        {
+          "name": "Get Version 2.2.1 Details",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}],
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1"]},
+            "description": "获取OCPI 2.2.1版本的模块端点列表"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Credentials",
+      "item": [
+        {
+          "name": "Get Credentials",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}],
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/credentials", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "credentials"]},
+            "description": "获取CPO凭证信息"
+          }
+        },
+        {
+          "name": "Register Credentials (使用token_a)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Token {{token_a}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"token\": \"emsp-callback-token\",\n  \"url\": \"https://emsp.example.com/ocpi/versions\",\n  \"roles\": [{\n    \"role\": \"EMSP\",\n    \"business_details\": {\"name\": \"Example eMSP\"},\n    \"party_id\": \"EMS\",\n    \"country_code\": \"NL\"\n  }]\n}"},
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/credentials", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "credentials"]},
+            "description": "使用token_a注册eMSP，返回token_c用于后续API调用。注意：先调用 Admin > Generate Online Token 获取token_a"
+          }
+        },
+        {
+          "name": "Update Credentials",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"token\": \"new-emsp-callback-token\",\n  \"url\": \"https://emsp.example.com/ocpi/versions\",\n  \"roles\": [{\n    \"role\": \"EMSP\",\n    \"business_details\": {\"name\": \"Updated eMSP\"},\n    \"party_id\": \"EMS\",\n    \"country_code\": \"NL\"\n  }]\n}"},
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/credentials", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "credentials"]},
+            "description": "更新eMSP凭证（使用token_c）"
+          }
+        },
+        {
+          "name": "Delete Credentials",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}],
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/credentials", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "credentials"]},
+            "description": "删除eMSP注册（使用token_c）"
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "3. Locations",
+      "item": [
+        {
+          "name": "Get All Locations",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}],
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/cpo/locations?offset=0&limit=50", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "cpo", "locations"], "query": [{"key": "offset", "value": "0"}, {"key": "limit", "value": "50"}]},
+            "description": "获取所有充电站位置（支持分页）"
+          }
+        },
+        {
+          "name": "Get Location by ID",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}],
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/cpo/locations/{{location_id}}", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "cpo", "locations", "{{location_id}}"]},
+            "description": "获取指定充电站位置详情"
+          }
+        },
+        {
+          "name": "Get EVSE",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}],
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/cpo/locations/{{location_id}}/{{evse_uid}}", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "cpo", "locations", "{{location_id}}", "{{evse_uid}}"]},
+            "description": "获取指定EVSE详情"
+          }
+        },
+        {
+          "name": "Get Connector",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}],
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/cpo/locations/{{location_id}}/{{evse_uid}}/1", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "cpo", "locations", "{{location_id}}", "{{evse_uid}}", "1"]},
+            "description": "获取指定连接器详情"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Sessions",
+      "item": [
+        {
+          "name": "Get All Sessions",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}],
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/cpo/sessions?offset=0&limit=50", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "cpo", "sessions"], "query": [{"key": "offset", "value": "0"}, {"key": "limit", "value": "50"}]},
+            "description": "获取所有充电会话"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. CDRs",
+      "item": [
+        {
+          "name": "Get All CDRs",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}],
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/cpo/cdrs?offset=0&limit=50", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "cpo", "cdrs"], "query": [{"key": "offset", "value": "0"}, {"key": "limit", "value": "50"}]},
+            "description": "获取所有充电详单"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Tariffs",
+      "item": [
+        {
+          "name": "Get All Tariffs",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}],
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/cpo/tariffs?offset=0&limit=50", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "cpo", "tariffs"], "query": [{"key": "offset", "value": "0"}, {"key": "limit", "value": "50"}]},
+            "description": "获取所有资费信息"
+          }
+        },
+        {
+          "name": "Get Tariff by ID",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}],
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/cpo/tariffs/{{tariff_id}}", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "cpo", "tariffs", "{{tariff_id}}"]},
+            "description": "获取指定资费详情"
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "7. Tokens",
+      "item": [
+        {
+          "name": "Get Token",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}],
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/cpo/tokens/NL/EMS/TOKEN001", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "cpo", "tokens", "NL", "EMS", "TOKEN001"]},
+            "description": "获取指定Token"
+          }
+        },
+        {
+          "name": "Put Token",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"country_code\": \"NL\",\n  \"party_id\": \"EMS\",\n  \"uid\": \"TOKEN001\",\n  \"type\": \"RFID\",\n  \"contract_id\": \"CONTRACT001\",\n  \"issuer\": \"Example eMSP\",\n  \"valid\": true,\n  \"whitelist\": \"ALWAYS\",\n  \"last_updated\": \"2025-12-27T12:00:00Z\"\n}"},
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/cpo/tokens/NL/EMS/TOKEN001", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "cpo", "tokens", "NL", "EMS", "TOKEN001"]},
+            "description": "创建或更新Token"
+          }
+        },
+        {
+          "name": "Authorize Token",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"location_id\": \"{{location_id}}\",\n  \"evse_uids\": [\"{{evse_uid}}\"]\n}"},
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/cpo/tokens/TOKEN001/authorize", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "cpo", "tokens", "TOKEN001", "authorize"]},
+            "description": "授权Token进行充电"
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Commands",
+      "item": [
+        {
+          "name": "START_SESSION",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"response_url\": \"https://emsp.example.com/callback\",\n  \"token\": {\n    \"country_code\": \"NL\",\n    \"party_id\": \"EMS\",\n    \"uid\": \"TOKEN001\",\n    \"type\": \"RFID\",\n    \"contract_id\": \"CONTRACT001\",\n    \"issuer\": \"Example eMSP\",\n    \"valid\": true,\n    \"whitelist\": \"ALWAYS\",\n    \"last_updated\": \"2025-12-27T12:00:00Z\"\n  },\n  \"location_id\": \"{{location_id}}\",\n  \"evse_uid\": \"{{evse_uid}}\"\n}"},
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/cpo/commands/START_SESSION", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "cpo", "commands", "START_SESSION"]},
+            "description": "远程启动充电会话"
+          }
+        },
+        {
+          "name": "STOP_SESSION",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"response_url\": \"https://emsp.example.com/callback\",\n  \"session_id\": \"SESSION001\"\n}"},
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/cpo/commands/STOP_SESSION", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "cpo", "commands", "STOP_SESSION"]},
+            "description": "远程停止充电会话"
+          }
+        },
+        {
+          "name": "RESERVE_NOW",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"response_url\": \"https://emsp.example.com/callback\",\n  \"token\": {\n    \"country_code\": \"NL\",\n    \"party_id\": \"EMS\",\n    \"uid\": \"TOKEN001\",\n    \"type\": \"RFID\",\n    \"contract_id\": \"CONTRACT001\",\n    \"issuer\": \"Example eMSP\",\n    \"valid\": true,\n    \"whitelist\": \"ALWAYS\",\n    \"last_updated\": \"2025-12-27T12:00:00Z\"\n  },\n  \"expiry_date\": \"2025-12-27T14:00:00Z\",\n  \"reservation_id\": \"RES001\",\n  \"location_id\": \"{{location_id}}\",\n  \"evse_uid\": \"{{evse_uid}}\"\n}"},
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/cpo/commands/RESERVE_NOW", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "cpo", "commands", "RESERVE_NOW"]},
+            "description": "预约充电桩"
+          }
+        },
+        {
+          "name": "CANCEL_RESERVATION",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"response_url\": \"https://emsp.example.com/callback\",\n  \"reservation_id\": \"RES001\"\n}"},
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/cpo/commands/CANCEL_RESERVATION", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "cpo", "commands", "CANCEL_RESERVATION"]},
+            "description": "取消预约"
+          }
+        },
+        {
+          "name": "UNLOCK_CONNECTOR",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Token {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"response_url\": \"https://emsp.example.com/callback\",\n  \"location_id\": \"{{location_id}}\",\n  \"evse_uid\": \"{{evse_uid}}\",\n  \"connector_id\": \"1\"\n}"},
+            "url": {"raw": "{{base_url}}/ocpi/2.2.1/cpo/commands/UNLOCK_CONNECTOR", "host": ["{{base_url}}"], "path": ["ocpi", "2.2.1", "cpo", "commands", "UNLOCK_CONNECTOR"]},
+            "description": "远程解锁连接器"
+          }
+        }
+      ]
+    }
+  ]
+}

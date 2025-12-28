@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ocpi-cpo-simulator
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ocpi_cpo
+    username: postgres
+    password: 123456
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+# OCPI Configuration
+ocpi:
+  version: "2.2.1"
+  cpo:
+    country-code: "NL"
+    party-id: "CPO"
+    business-name: "OCPI CPO Simulator"
+
+logging:
+  level:
+    com.ocpi.cpo: DEBUG
+    org.springframework.web: INFO

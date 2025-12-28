@@ -1,0 +1,25 @@
+# IDE
+.vscode/
+.idea/
+
+# Build output
+target/
+
+# Configuration files with sensitive data
+application-*.yml
+!application.yml
+*.properties
+!application.properties
+
+# Kiro
+.kiro/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# JQwik database
+.jqwik-database
