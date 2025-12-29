@@ -2,7 +2,9 @@ package com.ocpi.cpo.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.*;
 
@@ -29,7 +31,8 @@ public class StartSessionCommand {
     /**
      * Token to use for this session.
      */
-    @NotBlank
+    @NotNull
+    @Valid
     private Token token;
 
     /**
@@ -71,6 +74,12 @@ public class StartSessionCommand {
     @AllArgsConstructor
     @Builder
     public static class Token {
+        @JsonProperty("country_code")
+        private String countryCode;
+
+        @JsonProperty("party_id")
+        private String partyId;
+
         @NotBlank
         @Size(max = 36)
         private String uid;
@@ -80,5 +89,14 @@ public class StartSessionCommand {
 
         @JsonProperty("contract_id")
         private String contractId;
+
+        private String issuer;
+
+        private Boolean valid;
+
+        private String whitelist;
+
+        @JsonProperty("last_updated")
+        private String lastUpdated;
     }
 }

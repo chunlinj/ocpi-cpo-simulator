@@ -23,3 +23,5 @@ Thumbs.db
 
 # JQwik database
 .jqwik-database
+src/main/resources/application.yml
+src/main/resources/application.yml

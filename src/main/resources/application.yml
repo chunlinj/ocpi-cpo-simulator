@@ -5,8 +5,11 @@ spring:
   application:
     name: ocpi-cpo-simulator
   
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  
   datasource:
-    url: jdbc:postgresql://localhost:5432/ocpi_cpo
+    url: jdbc:postgresql://localhost:5433/ocpi_cpo
     username: postgres
     password: 123456
     driver-class-name: org.postgresql.Driver
